@@ -2,7 +2,7 @@
 
 Tmux plugin that enables displaying online status for your workstation.
 
-Introduces a new `#{online_status}` format.
+Introduces a new `#{network_status}` format.
 
 This plugin is useful if:
 - you spend most of your time in Tmux and don't want to "switch" away from
@@ -10,26 +10,26 @@ This plugin is useful if:
 - you have a flaky internet connection and you don't want to be surprised
   when a simple `curl` or `wget` fails because the connection just broke.
 
-Tested and working on Linux, OSX, FreeBSD, and Cygwin.
+Tested Linux Ubuntu.
 
 ### Usage
 
-Add `#{online_status}` format string to your existing `status-right` tmux
+Add `#{network_status}` format string to your existing `status-right` tmux
 option.
 
 Here's the example in `.tmux.conf`:
 
-    set -g status-right "Online: #{online_status} | %a %h-%d %H:%M "
+    set -g status-right "Online: #{network_status} | %a %h-%d %H:%M "
 
 **OS X**<br/>
 On OS X the above will look like this when online<br/>
-![online indicator](/screenshots/online_indicator.png)<br/>
+![online indicator](/screenshots/network_indicator.png)<br/>
 or this when offline<br/>
 ![offline indicator](/screenshots/offline_indicator.png)<br/>
 
 **Linux**<br/>
 Online status on Linux<br/>
-![online indicator](/screenshots/online_indicator_linux.png)<br/>
+![online indicator](/screenshots/network_indicator_linux.png)<br/>
 offline status<br/>
 ![offline indicator](/screenshots/offline_indicator_linux.png)<br/>
 
@@ -37,7 +37,7 @@ offline status<br/>
 If the icons don't display well on your machine you can change them in
 `.tmux.conf`:
 
-    set -g @online_icon "ok"
+    set -g @network_icon "ok"
     set -g @offline_icon "offline!"
 
 ### Installation with [Tmux Plugin Manager](https://github.com/tmux-plugins/tpm) (recommended)
@@ -48,7 +48,7 @@ Add plugin to the list of TPM plugins in `.tmux.conf`:
 
 Hit `prefix + I` to fetch the plugin and source it.
 
-`#{online_status}` interpolation should now work.
+`#{network_status}` interpolation should now work.
 
 ### Manual Installation
 
@@ -58,14 +58,14 @@ Clone the repo:
 
 Add this line to the bottom of `.tmux.conf`:
 
-    run-shell ~/clone/path/online_status.tmux
+    run-shell ~/clone/path/network_status.tmux
 
 Reload TMUX environment:
 
     # type this in terminal
     $ tmux source-file ~/.tmux.conf
 
-`#{online_status}` interpolation should now work.
+`#{network_status}` interpolation should now work.
 
 ### Limitations
 

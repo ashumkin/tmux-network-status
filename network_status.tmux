@@ -2,14 +2,18 @@
 
 CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-online_status_icon="#($CURRENT_DIR/scripts/online_status_icon.sh)"
-online_status_interpolation_string="\#{online_status}"
+network_wifi_status="#($CURRENT_DIR/scripts/network_wifi_status.sh)"
+network_wifi_status_interpolation_string="\#{network_wifi}"
+
+network_vpn_status="#($CURRENT_DIR/scripts/network_vpn_status.sh)"
+network_vpn_status_interpolation_string="\#{network_vpn}"
 
 source $CURRENT_DIR/scripts/shared.sh
 
 do_interpolation() {
 	local string="$1"
-	local interpolated="${string/$online_status_interpolation_string/$online_status_icon}"
+	local interpolated="${string/$network_wifi_status_interpolation_string/$network_wifi_status}"
+	local interpolated="${interpolated/$network_vpn_status_interpolation_string/$network_vpn_status}"
 	echo "$interpolated"
 }
 
