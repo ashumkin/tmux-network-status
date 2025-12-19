@@ -1,11 +1,13 @@
-# con show --active | grep ' vpn ' | cut -f1 -d' ')"!/usr/bin/env bash
+#!/usr/bin/env bash
+# con show --active | grep ' vpn ' | cut -f1 -d' ')"
 
 CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 source $CURRENT_DIR/shared.sh
 
 print_current_network_name() {
-	local wifi_name="$(LANG= LC_ALL= nmcli --fields name,state,type con show --active | awk '/ wifi /{print $1,$2}' | sed -e 's/ activated//')"
+	local wifi_uuid="$(LANG= LC_ALL= nmcli --fields type,uuid con show --active | awk '/wifi /{print $2}')"
+	local wifi_name="$(nmcli con show $wifi_uuid | awk '/802-11-wireless.ssid:/{print $2}')"
 	local lan_name="$(LANG= LC_ALL= nmcli --fields name,type con show --active | awk '/ ethernet /{print $1}')"
 	test -n "${wifi_name}" || wifi_name="off"
 	test -n "${lan_name}" && lan_name="LAN+"
